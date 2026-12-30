@@ -29,6 +29,7 @@
 .table-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Exercises */
+.picker-scroll { padding-right: 36px; }
 .filter-bar { padding: 0 var(--page-padding); flex: none; }
 .search-field { display: flex; align-items: center; gap: var(--space-3); min-height: var(--control-height); padding: 0 var(--space-4); border-radius: var(--radius-button); background: var(--surface-2); color: var(--muted); margin-bottom: var(--space-3); }
 .filter-row { display: flex; gap: var(--space-2); margin-bottom: var(--space-2); }

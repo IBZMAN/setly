@@ -5,7 +5,7 @@ import { computeWorkoutDuration, computeWorkoutVolume, countPersonalRecords } fr
 import { commit, getExercise, getExercisesById, getState } from '../core/store.js';
 import { createTemplateFromWorkout } from '../core/workout-factory.js';
 import { releaseWakeLock } from '../core/device.js';
-import { confirmAction, showDialog } from '../ui/dialog.js';
+import { showDialog } from '../ui/dialog.js';
 
 function findUnfinishedValidSets(workout) {
   return workout.exercises.flatMap((entry) => {
@@ -67,14 +67,8 @@ export function discardActiveWorkout(handle) {
   handle.close();
 }
 
-export async function cancelActiveWorkout(handle) {
-  const confirmed = await confirmAction({
-    title: 'Cancel Workout?',
-    message: 'All progress in this workout will be lost.',
-    confirmLabel: 'Cancel Workout',
-    danger: true,
-  });
-  if (confirmed) discardActiveWorkout(handle);
+export function cancelActiveWorkout(handle) {
+  discardActiveWorkout(handle);
 }
 
 function completeUnfinishedSets(workout, handle) {

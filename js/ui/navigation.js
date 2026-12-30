@@ -2,6 +2,12 @@
 import { h } from '../core/dom.js';
 
 const stack = [];
+let screenClosedHandler = () => {};
+
+// Lets the app shell redraw the tabs once a screen closes, so no stale cards remain.
+export function setScreenClosedHandler(handler) {
+  screenClosedHandler = handler;
+}
 
 function layer() {
   return document.getElementById('screen-layer');
@@ -17,6 +23,7 @@ export function pushScreen(buildContent, { className = '' } = {}) {
       if (index >= 0) stack.splice(index, 1);
       handle.cleanups.forEach((cleanup) => cleanup());
       screen.remove();
+      if (stack.length === 0) screenClosedHandler();
     },
   };
   screen.append(buildContent(handle));

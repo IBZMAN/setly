@@ -2,9 +2,11 @@
 import { TABS } from './constants.js';
 import { h, icon } from './core/dom.js';
 import { formatClock } from './core/format.js';
+import { requestWakeLock } from './core/device.js';
 import { checkRestExpiry } from './core/rest-timer.js';
 import { getState, loadState, subscribe } from './core/store.js';
 import { onTick, startTicker } from './core/ticker.js';
+import { setScreenClosedHandler } from './ui/navigation.js';
 import { renderExercisesTab } from './exercises/exercises-tab.js';
 import { renderHistoryTab } from './history/history-tab.js';
 import { renderStartTab } from './templates/start-tab.js';
@@ -69,12 +71,16 @@ function buildTabBar() {
 function buildMiniBar() {
   const bar = document.getElementById('mini-bar');
   bar.addEventListener('click', resumeActiveWorkout);
+  // Built once and updated in place: replacing the buttons' children every second swallowed taps.
+  const name = h('span.mini-name');
+  const time = h('span.mini-time');
+  bar.replaceChildren(name, time, h('span.mini-resume', {}, 'Resume'));
   const draw = () => {
     const workout = getState().activeWorkout;
     bar.hidden = !workout;
     if (!workout) return;
-    const seconds = (Date.now() - workout.startedAt) / 1000;
-    bar.replaceChildren(h('span.mini-name', {}, workout.name), h('span.mini-time', {}, formatClock(seconds)), h('span.mini-resume', {}, 'Resume'));
+    name.textContent = workout.name;
+    time.textContent = formatClock((Date.now() - workout.startedAt) / 1000);
   };
   subscribe(draw);
   onTick(draw);
@@ -89,12 +95,23 @@ function watchState() {
   });
 }
 
+// After the iPhone keyboard closes, the page can stay scrolled and taps land in the wrong place.
+function guardAgainstKeyboardLayoutShift() {
+  document.addEventListener('focusout', () => setTimeout(() => window.scrollTo(0, 0), 50));
+  window.visualViewport?.addEventListener('resize', () => window.scrollTo(0, 0));
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && getState().activeWorkout) requestWakeLock();
+  });
+}
+
 export function bootApp() {
   loadState();
   buildTabBar();
   buildMiniBar();
   renderActiveTab();
   watchState();
+  setScreenClosedHandler(() => renderActiveTab());
+  guardAgainstKeyboardLayoutShift();
   onTick(checkRestExpiry);
   startTicker();
   if (getState().activeWorkout) restoreActiveWorkoutMinimized();

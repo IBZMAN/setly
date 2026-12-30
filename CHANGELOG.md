@@ -5,6 +5,15 @@ Remote: git@github.com:IBZMAN/setly.git
 
 ---
 
+## Patch Set 9
+Fix buttons that stopped responding and remove the confirmation when cancelling a workout.
+
+- 2026-12-30T14:20:00Z — js/ui/navigation.js, js/main.js — redraw the tabs whenever a screen closes so cards never point at replaced data
+- 2026-12-30T14:20:00Z — js/main.js — mini workout bar updated in place instead of rebuilt every second; reset page scroll after the keyboard closes; re-request wake lock on return
+- 2026-12-30T14:20:00Z — js/workout/workout-actions.js — Cancel Workout no longer asks for confirmation
+- 2026-12-30T14:20:00Z — css/base.css, css/tabs.css — touch-action manipulation; index rail no longer overlaps the picker select marks
+- 2026-12-30T14:20:00Z — service-worker.js — cache version v11
+
 ## Patch Set 8
 Uniform spacing and control sizes across every screen.
 
