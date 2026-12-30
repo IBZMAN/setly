@@ -5,6 +5,15 @@ Remote: git@github.com:IBZMAN/setly.git
 
 ---
 
+## Patch Set 3
+Add the 5-day home workout templates and fix buttons under the Dynamic Island being untappable.
+
+- 2026-12-30T12:55:00Z — js/data/home-program.js — new folder with five templates (Monday to Friday) and rep targets as notes
+- 2026-12-30T12:55:00Z — js/data/migrations.js, js/core/store.js — upgrade saved data once (version 2) to add the folder, templates and missing exercises
+- 2026-12-30T12:55:00Z — js/data/library-extra-lifting.js, js/data/seed-data.js — added Wall Push Up, Counter Push Up, Single Arm Bicep Curl (Dumbbell); seed includes the program
+- 2026-12-30T12:55:00Z — css/base.css — reserve a minimum top inset on touch devices and raise header z-index
+- 2026-12-30T12:55:00Z — service-worker.js — cache version v5 and new files in the cache list
+
 ## Patch Set 2
 Remove the Profile and Store tabs and the example templates.
 

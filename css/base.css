@@ -19,6 +19,12 @@
   --icon-size: 24px;
 }
 
+/* Keep every button below the status bar / Dynamic Island, where iOS swallows taps.
+   If the phone reports no top inset (some Safari modes), still reserve a minimum. */
+@media (pointer: coarse) {
+  :root { --safe-top: max(env(safe-area-inset-top, 0px), 50px); }
+}
+
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 html, body {
@@ -123,6 +129,7 @@ body:not(.workout-minimized) #mini-bar { display: none; }
 .screen-title { font-weight: 700; text-align: center; max-width: 52vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .screen-header-right { text-align: right; }
 
+.top-bar, .screen-header, .workout-header { position: relative; z-index: 2; }
 .top-bar {
   display: flex;
   align-items: center;

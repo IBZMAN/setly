@@ -1,5 +1,7 @@
 import { DEFAULT_REST_SECONDS, SET_KINDS } from '../constants.js';
 import { buildExerciseId, buildExerciseLibrary } from './exercise-library.js';
+import { HOME_PROGRAM_FOLDER, buildHomeProgramTemplates } from './home-program.js';
+import { CURRENT_STATE_VERSION } from './migrations.js';
 
 const ADD_SET_REST_SECONDS = 120;
 const SET_REST_SECONDS = 45;
@@ -105,13 +107,14 @@ function buildSeedWorkouts() {
 export function buildSeedState() {
   const firstCreated = new Date(2025, 0, 1).getTime();
   return {
-    version: 1,
+    version: CURRENT_STATE_VERSION,
     exercises: buildExerciseLibrary(),
-    folders: [],
+    folders: [{ ...HOME_PROGRAM_FOLDER }],
     templates: [
       buildTemplate('template-pull', 'Pull (Back/ Biceps)', PULL_PLAN, firstCreated),
       buildTemplate('template-push', 'Push (Chest/ Tri)', PUSH_PLAN, firstCreated + 1),
       buildTemplate('template-legs', 'Legs', LEGS_PLAN, firstCreated + 2),
+      ...buildHomeProgramTemplates(),
     ],
     workouts: buildSeedWorkouts(),
     activeWorkout: null,

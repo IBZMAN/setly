@@ -1,6 +1,7 @@
 // Single source of truth. Every mutation goes through commit() so it is persisted and views refresh.
 import { STORAGE_KEY } from '../constants.js';
 import { buildSeedState } from '../data/seed-data.js';
+import { migrateState } from '../data/migrations.js';
 
 let state = null;
 const listeners = new Set();
@@ -24,7 +25,8 @@ export function persist() {
 }
 
 export function loadState() {
-  state = readSavedState() || buildSeedState();
+  const saved = readSavedState();
+  state = saved ? migrateState(saved) : buildSeedState();
   persist();
   return state;
 }

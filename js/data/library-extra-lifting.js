@@ -48,5 +48,8 @@ export const EXTRA_LIFTING_ROWS = [
   'Cable Woodchop (Low to High)|Core|M|obliques abs',
   'Cable Woodchop (High to Low)|Core|M|obliques abs',
   'Hanging Windshield Wiper|Core|R|obliques abs',
+  'Counter Push Up|Chest|R|chest triceps shoulders',
+  'Wall Push Up|Chest|R|chest triceps shoulders',
+  'Single Arm Bicep Curl (Dumbbell)|Arms|D|biceps',
   'Weighted Decline Sit Up|Core|W|abs',
 ];
