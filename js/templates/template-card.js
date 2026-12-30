@@ -43,9 +43,6 @@ async function deleteTemplate(template) {
 
 function buildMenuItems(template) {
   const share = { label: 'Share', icon: 'share', onSelect: () => shareText(template.name, buildTemplateShareText(template)) };
-  if (template.example) {
-    return [{ label: 'Duplicate to My Templates', icon: 'duplicate', onSelect: () => duplicateTemplate(template) }, share];
-  }
   return [
     { label: 'Edit Template', icon: 'pencil', onSelect: () => openTemplateEditor(template) },
     { label: 'Rename', icon: 'pencil', onSelect: () => renameTemplate(template) },
@@ -71,9 +68,9 @@ function buildPreviewRow(entry) {
 export function openTemplatePreview(template) {
   openModalCard((handle) => {
     const lastPerformed = findLastPerformed(template);
-    const edit = template.example ? null : h('button.text-button', { onclick: () => { handle.close(); openTemplateEditor(template); } }, 'Edit');
+    const edit = h('button.text-button', { onclick: () => { handle.close(); openTemplateEditor(template); } }, 'Edit');
     return h('div.preview', {},
-      h('div.preview-head', {}, h('button.square-button.small', { onclick: handle.close }, icon('close', 20)), h('div.preview-title', {}, template.name), edit || h('div')),
+      h('div.preview-head', {}, h('button.square-button.small', { onclick: handle.close }, icon('close', 20)), h('div.preview-title', {}, template.name), edit),
       lastPerformed ? h('div.preview-last', {}, `Last Performed: ${formatRelativeDate(lastPerformed, Date.now())}`) : null,
       h('div.preview-list', {}, template.exercises.map(buildPreviewRow)),
       h('button.primary-button', { onclick: () => { handle.close(); startWorkoutFromTemplate(template); } }, 'Start Workout'));

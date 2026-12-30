@@ -51,11 +51,9 @@ export const STORAGE_KEY = 'setly.state.v1';
 export const BACKUP_FORMAT = 'setly-backup';
 
 export const TABS = [
-  { id: 'profile', label: 'Profile', icon: 'person' },
   { id: 'history', label: 'History', icon: 'history' },
   { id: 'start', label: 'Start Workout', icon: 'plus' },
   { id: 'exercises', label: 'Exercises', icon: 'dumbbell' },
-  { id: 'store', label: 'Store', icon: 'crown' },
 ];
 
 export const SORT_OPTIONS = [

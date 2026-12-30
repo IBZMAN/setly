@@ -1,5 +1,5 @@
 // Cache-first service worker: after the first online visit the whole app runs offline.
-const CACHE_NAME = 'setly-v2';
+const CACHE_NAME = 'setly-v3';
 const APP_FILES = [
   './',
   'index.html',
@@ -32,7 +32,6 @@ const APP_FILES = [
   'js/data/library-cardio-other.js',
   'js/data/library-extra-lifting.js',
   'js/data/seed-data.js',
-  'js/data/example-templates.js',
   'js/ui/menu.js',
   'js/ui/modal.js',
   'js/ui/dialog.js',
@@ -62,8 +61,6 @@ const APP_FILES = [
   'js/templates/template-card.js',
   'js/templates/template-folders.js',
   'js/templates/start-tab.js',
-  'js/profile/profile-tab.js',
-  'js/profile/store-tab.js',
 ];
 
 self.addEventListener('install', (event) => {

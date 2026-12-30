@@ -7,17 +7,13 @@ import { getState, loadState, subscribe } from './core/store.js';
 import { onTick, startTicker } from './core/ticker.js';
 import { renderExercisesTab } from './exercises/exercises-tab.js';
 import { renderHistoryTab } from './history/history-tab.js';
-import { renderProfileTab } from './profile/profile-tab.js';
-import { renderStoreTab } from './profile/store-tab.js';
 import { renderStartTab } from './templates/start-tab.js';
 import { restoreActiveWorkoutMinimized, resumeActiveWorkout } from './workout/workout-session.js';
 
 const TAB_RENDERERS = {
-  profile: renderProfileTab,
   history: renderHistoryTab,
   start: (container) => renderStartTab(container, renderActiveTab),
   exercises: renderExercisesTab,
-  store: renderStoreTab,
 };
 
 let activeTab = 'start';

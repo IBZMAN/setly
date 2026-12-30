@@ -102,7 +102,6 @@ export function copyTemplate(template, name) {
   copy.id = generateId('template');
   copy.name = name;
   copy.archived = false;
-  copy.example = false;
   copy.createdAt = Date.now();
   copy.lastPerformedAt = null;
   return copy;

@@ -5,6 +5,15 @@ Remote: git@github.com:IBZMAN/setly.git
 
 ---
 
+## Patch Set 2
+Remove the Profile and Store tabs and the example templates.
+
+- 2026-12-30T12:40:00Z — js/constants.js, js/main.js — tab bar reduced to History, Start Workout, Exercises
+- 2026-12-30T12:40:00Z — js/profile/ — deleted Profile and Store tabs
+- 2026-12-30T12:40:00Z — js/data/example-templates.js, js/templates/start-tab.js, js/templates/template-card.js — deleted example templates and their menu branch
+- 2026-12-30T12:40:00Z — js/core/icons.js, js/history/share.js, js/core/workout-factory.js — removed unused icons, import and property
+- 2026-12-30T12:40:00Z — service-worker.js — updated cached file list, cache version v3
+
 ## Patch Set 1
 Initial version of the app.
 

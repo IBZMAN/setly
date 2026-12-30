@@ -1,6 +1,5 @@
 // Start Workout tab: quick start, My Templates (with folders) and Example Templates.
 import { TEMPLATE_SORT_OPTIONS } from '../constants.js';
-import { EXAMPLE_TEMPLATES } from '../data/example-templates.js';
 import { h, icon } from '../core/dom.js';
 import { commit, generateId, getState } from '../core/store.js';
 import { openMenu } from '../ui/menu.js';
@@ -74,13 +73,6 @@ function buildMyTemplates() {
   return sections;
 }
 
-function buildExampleTemplates() {
-  const examples = EXAMPLE_TEMPLATES.filter(matchesSearch);
-  const sections = [buildSectionHeader('Example Templates', examples.length, 'examples')];
-  if (!getState().settings.collapsed.examples) sections.push(buildGrid(examples));
-  return sections;
-}
-
 function createNewTemplate() {
   openTemplateEditor(buildBlankTemplate(generateId('template'), 'New Template'));
 }
@@ -120,7 +112,6 @@ export function renderStartTab(container, rerender) {
       h('h3.quick-title', {}, 'Quick Start'),
       h('button.primary-button.large', { onclick: startEmptyWorkout }, 'Start an Empty Workout'),
       buildTemplatesHeader(),
-      buildMyTemplates(),
-      buildExampleTemplates()));
+      buildMyTemplates()));
   if (searchField && document.activeElement !== searchField) searchField.focus();
 }

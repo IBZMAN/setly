@@ -1,5 +1,5 @@
 // Plain-text sharing (native share sheet on iPhone, clipboard fallback).
-import { formatClock, formatLongDate } from '../core/format.js';
+import { formatLongDate } from '../core/format.js';
 import { formatSetSummary } from '../core/set-fields.js';
 import { getDoneWorkingSets } from '../core/stats.js';
 import { getExercise } from '../core/store.js';
