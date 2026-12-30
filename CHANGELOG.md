@@ -5,6 +5,19 @@ Remote: git@github.com:IBZMAN/setly.git
 
 ---
 
+## Patch Set 5
+Sound effects for starting a workout and completing or unchecking a set.
+
+- 2026-12-30T13:15:00Z — js/core/device.js — named sound patterns (workout start, set complete, set undone, rest finished) played with WebAudio
+- 2026-12-30T13:15:00Z — js/workout/set-row.js, js/workout/workout-session.js, js/core/rest-timer.js — play the sounds on check, uncheck and workout start
+- 2026-12-30T13:15:00Z — service-worker.js — cache version v7
+
+## Patch Set 4
+Move the tab bar closer to the bottom edge of the screen.
+
+- 2026-12-30T13:05:00Z — css/base.css — tab bar reserves 40 percent of the bottom safe area instead of all of it
+- 2026-12-30T13:05:00Z — service-worker.js — cache version v6
+
 ## Patch Set 3
 Add the 5-day home workout templates and fix buttons under the Dynamic Island being untappable.
 

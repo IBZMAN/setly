@@ -1,4 +1,5 @@
 // Starting, resuming and minimising the single active workout.
+import { playSound, unlockAudio } from '../core/device.js';
 import { commit, getState } from '../core/store.js';
 import { createEmptyWorkout, createWorkoutFromTemplate, prefillFromPrevious } from '../core/workout-factory.js';
 import { showDialog } from '../ui/dialog.js';
@@ -40,7 +41,9 @@ function warnWorkoutInProgress() {
 
 function startWorkout(workout) {
   if (getState().activeWorkout) return warnWorkoutInProgress();
+  unlockAudio();
   prefillFromPrevious(workout, getState().workouts);
+  playSound('workoutStart');
   commit((state) => {
     state.activeWorkout = workout;
   });

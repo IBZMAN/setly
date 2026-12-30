@@ -15,6 +15,8 @@
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bottom: env(safe-area-inset-bottom, 0px);
   --tab-bar-height: 62px;
+  /* Only part of the home-indicator area: keeps the tab bar close to the bottom edge. */
+  --tab-bar-inset: calc(var(--safe-bottom) * 0.4);
   --radius: 14px;
   --icon-size: 24px;
 }
@@ -60,8 +62,8 @@ h1, h2, h3, p { margin: 0; }
 
 #tab-bar {
   display: flex;
-  height: calc(var(--tab-bar-height) + var(--safe-bottom));
-  padding-bottom: var(--safe-bottom);
+  height: calc(var(--tab-bar-height) + var(--tab-bar-inset));
+  padding-bottom: var(--tab-bar-inset);
   background: #11151a;
   border-top: 1px solid var(--line);
   flex: none;

@@ -4,7 +4,7 @@ import { h, icon } from '../core/dom.js';
 import { formatClock, formatNumber, parseClock } from '../core/format.js';
 import { formatSetSummary, getFieldsForCategory, isSetValid } from '../core/set-fields.js';
 import { getPreviousSetFor } from '../core/stats.js';
-import { unlockAudio } from '../core/device.js';
+import { playSound, unlockAudio } from '../core/device.js';
 import { skipRest, startRest, getRestInfo } from '../core/rest-timer.js';
 import { openMenu } from '../ui/menu.js';
 import { askRestSeconds } from '../ui/rest-picker.js';
@@ -63,6 +63,7 @@ function toggleDone(context, entry, set, category, previousSet, button) {
   unlockAudio();
   if (set.done) {
     set.done = false;
+    playSound('setUndone');
     if (getRestInfo()?.setId === set.id) skipRest();
   } else {
     fillBlanksFromPrevious(getFieldsForCategory(category), set, previousSet);
@@ -72,6 +73,7 @@ function toggleDone(context, entry, set, category, previousSet, button) {
       return;
     }
     set.done = true;
+    playSound('setComplete');
     if (context.mode === 'active' && entry.autoRest && set.restSeconds > 0) startRest(set.restSeconds, set.id);
   }
   context.save();

@@ -54,6 +54,6 @@ export function checkRestExpiry() {
   const info = getRestInfo();
   if (!info || info.remainingSeconds > 0) return;
   getState().activeWorkout.rest = null;
-  if (getState().settings.soundEnabled) playRestFinishedAlert();
+  playRestFinishedAlert();
   notifyRestChanged();
 }
