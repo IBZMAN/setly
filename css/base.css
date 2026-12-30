@@ -21,6 +21,23 @@
   --tab-bar-inset: calc(var(--safe-bottom) * 0.4);
   --radius: 14px;
   --icon-size: 24px;
+  /* Spacing scale: use these instead of ad-hoc pixel values. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --page-padding: var(--space-5);
+  /* Control sizes and corner radii shared by every screen. */
+  --control-height: 44px;
+  --button-height: 50px;
+  --small-control-height: 36px;
+  --radius-control: 10px;
+  --radius-button: 12px;
+  --radius-card: 18px;
+  --radius-sheet: 24px;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -87,9 +104,9 @@ h1, h2, h3, p { margin: 0; }
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 0 12px 8px;
-  padding: 12px 16px;
-  border-radius: var(--radius);
+  margin: 0 var(--space-3) var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-button);
   background: var(--surface-2);
   border: 1px solid var(--accent);
   flex: none;
@@ -121,7 +138,8 @@ body:not(.workout-minimized) #mini-bar { display: none; }
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding: 12px 16px;
+  min-height: 52px;
+  padding: 0 var(--page-padding);
   flex: none;
 }
 .screen-title { font-weight: 700; text-align: center; max-width: 52vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -132,8 +150,8 @@ body:not(.workout-minimized) #mini-bar { display: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 20px;
-  min-height: 48px;
+  padding: 0 var(--page-padding);
+  min-height: 52px;
   flex: none;
   position: relative;
 }
@@ -151,11 +169,11 @@ body:not(.workout-minimized) #mini-bar { display: none; }
   min-height: 0;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  padding: 0 20px 28px;
+  padding: 0 var(--page-padding) var(--space-6);
 }
-.exercise-scroll { padding-right: 34px; }
+.exercise-scroll { padding-right: 36px; }
 
-.large-title { font-size: 40px; font-weight: 800; letter-spacing: -0.5px; margin: 8px 0 18px; }
-.empty-hint { color: var(--muted); text-align: center; padding: 32px 0; }
+.large-title { font-size: 40px; font-weight: 800; letter-spacing: -0.5px; margin: var(--space-1) 0 var(--space-5); }
+.empty-hint { color: var(--muted); text-align: center; padding: var(--space-8) 0; }
 .muted { color: var(--muted); }
-.footnote { color: var(--muted); font-size: 13px; text-align: center; margin-top: 24px; }
+.footnote { color: var(--muted); font-size: 13px; text-align: center; margin-top: var(--space-6); }

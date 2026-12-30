@@ -5,6 +5,13 @@ Remote: git@github.com:IBZMAN/setly.git
 
 ---
 
+## Patch Set 8
+Uniform spacing and control sizes across every screen.
+
+- 2026-12-30T14:00:00Z — css/base.css — spacing scale, control heights and radii as shared variables; equal 20px page padding on headers and content
+- 2026-12-30T14:00:00Z — css/components.css, css/workout.css, css/tabs.css — rewritten to use the shared variables (44px controls, 50px buttons, 36px small pills, 12px gaps, one card radius), dead Profile and Store styles removed
+- 2026-12-30T14:00:00Z — service-worker.js — cache version v10
+
 ## Patch Set 7
 Stop the page drawing under the iPhone status bar (the blur over the top buttons) and add backup and restore.
 
