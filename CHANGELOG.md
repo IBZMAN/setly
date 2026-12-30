@@ -5,6 +5,14 @@ Remote: git@github.com:IBZMAN/setly.git
 
 ---
 
+## Patch Set 7
+Stop the page drawing under the iPhone status bar (the blur over the top buttons) and add backup and restore.
+
+- 2026-12-30T13:45:00Z — index.html — opaque black status bar instead of translucent, so content starts below the Dynamic Island area
+- 2026-12-30T13:45:00Z — css/base.css — removed the minimum top inset workaround
+- 2026-12-30T13:45:00Z — js/data/backup.js, js/exercises/exercises-tab.js — Export Backup and Import Backup in the Exercises menu
+- 2026-12-30T13:45:00Z — service-worker.js — cache version v9 and new file in the cache list
+
 ## Patch Set 6
 Violet theme.
 

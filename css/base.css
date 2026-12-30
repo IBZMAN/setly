@@ -23,12 +23,6 @@
   --icon-size: 24px;
 }
 
-/* Keep every button below the status bar / Dynamic Island, where iOS swallows taps.
-   If the phone reports no top inset (some Safari modes), still reserve a minimum. */
-@media (pointer: coarse) {
-  :root { --safe-top: max(env(safe-area-inset-top, 0px), 50px); }
-}
-
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 html, body {

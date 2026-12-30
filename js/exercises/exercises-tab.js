@@ -1,6 +1,7 @@
 // Exercises tab.
 import { h, icon } from '../core/dom.js';
 import { getState, subscribe } from '../core/store.js';
+import { exportBackup, importBackup } from '../data/backup.js';
 import { openMenu } from '../ui/menu.js';
 import { applyFilters, buildFilterBar, createFilters } from './exercise-filters.js';
 import { buildExerciseList } from './exercise-list.js';
@@ -23,6 +24,9 @@ function buildTopBar(onChange) {
             onChange();
           },
         },
+        { divider: true },
+        { label: 'Export Backup', icon: 'share', onSelect: exportBackup },
+        { label: 'Import Backup', icon: 'duplicate', onSelect: importBackup },
       ],
     }),
   }, icon('dots', 24));
