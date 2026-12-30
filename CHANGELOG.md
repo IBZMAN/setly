@@ -5,6 +5,13 @@ Remote: git@github.com:IBZMAN/setly.git
 
 ---
 
+## Patch Set 6
+Violet theme.
+
+- 2026-12-30T13:30:00Z — css/base.css, css/components.css, css/tabs.css, css/workout.css — violet palette, white text on filled buttons, violet exercise art
+- 2026-12-30T13:30:00Z — icons/, index.html, manifest.webmanifest — violet app icon and theme colors
+- 2026-12-30T13:30:00Z — service-worker.js — cache version v8
+
 ## Patch Set 5
 Sound effects for starting a workout and completing or unchecking a set.
 

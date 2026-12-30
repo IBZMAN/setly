@@ -1,5 +1,5 @@
 // Cache-first service worker: after the first online visit the whole app runs offline.
-const CACHE_NAME = 'setly-v7';
+const CACHE_NAME = 'setly-v8';
 const APP_FILES = [
   './',
   'index.html',
