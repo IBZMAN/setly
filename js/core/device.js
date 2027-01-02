@@ -6,10 +6,14 @@ const TONE_VOLUME = 0.25;
 const BEEP_HZ = 880;
 const BEEP_LENGTH_SECONDS = 0.18;
 const BEEP_GAP_SECONDS = 0.28;
+const REST_WARNING_HZ = 740;
+const REST_WARNING_LENGTH_SECONDS = 0.08;
+const REST_WARNING_GAP_SECONDS = 0.14;
 
 // Each sound is a list of tones: frequency in Hz, start offset and length in seconds.
 const SOUNDS = {
   restFinished: [0, 1, 2].map((index) => ({ hz: BEEP_HZ, start: index * BEEP_GAP_SECONDS, length: BEEP_LENGTH_SECONDS })),
+  restWarning: [0, 1].map((index) => ({ hz: REST_WARNING_HZ, start: index * REST_WARNING_GAP_SECONDS, length: REST_WARNING_LENGTH_SECONDS })),
   setComplete: [{ hz: 660, start: 0, length: 0.09 }, { hz: 990, start: 0.09, length: 0.16 }],
   setUndone: [{ hz: 440, start: 0, length: 0.09 }],
   workoutStart: [

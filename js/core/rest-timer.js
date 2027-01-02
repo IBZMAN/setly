@@ -1,7 +1,9 @@
 // Rest countdown for the active workout. State lives on the workout so it survives an app restart.
 import { MILLISECONDS_PER_SECOND } from '../constants.js';
-import { playRestFinishedAlert } from './device.js';
+import { playRestFinishedAlert, playSound } from './device.js';
 import { getState, persist } from './store.js';
+
+const REST_WARNING_SECONDS = 10;
 
 const listeners = new Set();
 
@@ -29,7 +31,7 @@ export function getRestInfo() {
 export function startRest(seconds, setId = null) {
   const workout = getState().activeWorkout;
   if (!workout || seconds <= 0) return;
-  workout.rest = { endsAt: Date.now() + seconds * MILLISECONDS_PER_SECOND, totalSeconds: seconds, setId };
+  workout.rest = { endsAt: Date.now() + seconds * MILLISECONDS_PER_SECOND, totalSeconds: seconds, setId, warned: seconds <= REST_WARNING_SECONDS };
   notifyRestChanged();
 }
 
@@ -39,6 +41,8 @@ export function adjustRest(deltaSeconds) {
   rest.endsAt += deltaSeconds * MILLISECONDS_PER_SECOND;
   rest.totalSeconds = Math.max(1, rest.totalSeconds + deltaSeconds);
   if (rest.endsAt <= Date.now()) return skipRest();
+  // Re-arm the warning when the timer is pushed back above the threshold.
+  rest.warned = getRestInfo().remainingSeconds <= REST_WARNING_SECONDS;
   notifyRestChanged();
 }
 
@@ -49,10 +53,19 @@ export function skipRest() {
   notifyRestChanged();
 }
 
+// Plays the warning once per countdown, when 10 seconds or fewer remain.
+function warnIfRestEnding(info) {
+  if (info.warned || info.remainingSeconds > REST_WARNING_SECONDS) return;
+  getRest().warned = true;
+  playSound('restWarning');
+  persist();
+}
+
 // Called every second from the shared ticker.
 export function checkRestExpiry() {
   const info = getRestInfo();
-  if (!info || info.remainingSeconds > 0) return;
+  if (!info) return;
+  if (info.remainingSeconds > 0) return warnIfRestEnding(info);
   getState().activeWorkout.rest = null;
   playRestFinishedAlert();
   notifyRestChanged();

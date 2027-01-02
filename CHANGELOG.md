@@ -5,6 +5,13 @@ Remote: git@github.com:IBZMAN/setly.git
 
 ---
 
+## Patch Set 10
+Warning sound when the rest timer reaches 10 seconds.
+
+- 2027-01-02T20:36:00Z — js/core/device.js — new restWarning sound (two short 740 Hz beeps)
+- 2027-01-02T20:36:00Z — js/core/rest-timer.js — play the warning once per countdown at 10 seconds left; re-armed when the timer is pushed back above 10 seconds
+- 2027-01-02T20:36:00Z — service-worker.js — cache version v12
+
 ## Patch Set 9
 Fix buttons that stopped responding and remove the confirmation when cancelling a workout.
 
